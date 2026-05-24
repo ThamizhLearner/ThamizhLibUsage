@@ -13,32 +13,34 @@ func main() {
 }
 
 func testSubstitution() {
-	s := script.MustDecode("மரங்கள்")
+	s := script.MustLetterSeqFrom("மரங்கள்")
 
 	// Substitution rule definition
-	matchTrim := script.MustDecode("ங்கள்")
-	substitute := script.MustDecode("ம்")
+	matchTrim := script.MustLetterSeqFrom("ங்கள்")
+	substitute := script.MustLetterSeqFrom("ம்")
 
-	s2, ok := s.TailReplaced(matchTrim, substitute)
+	s2, ok := script.SuffixTrimmed(s, matchTrim)
 	if !ok {
 		fmt.Println("Trim match not found")
 		return
 	}
-	fmt.Printf("Result: %s => %s\n", s, s2)
+
+	s3 := script.SuffixAppended(s2, substitute)
+	fmt.Printf("Result: %s => %s\n", s, s3)
 }
 
 func testAppend() {
-	s := script.MustDecode("தமிழ்")
-	s2 := script.MustDecode("இலக்கணம்")
+	s := script.MustLetterSeqFrom("தமிழ்")
+	s2 := script.MustLetterSeqFrom("இலக்கணம்")
 
 	fmt.Printf("%s + %s = %s\n", s, s2, s.Appended(s2))
 }
 
 func testTrim() {
-	s := script.MustDecode("தமிழிலக்கணம்")
-	trim := script.MustDecode("இலக்கணம்")
+	s := script.MustLetterSeqFrom("தமிழிலக்கணம்")
+	trim := script.MustLetterSeqFrom("இலக்கணம்")
 
-	t, ok := s.TailTrimmed(trim)
+	t, ok := script.VSuffixTrimmed(s, trim)
 	if !ok {
 		fmt.Println("Trim match not found")
 		return
